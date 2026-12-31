@@ -45,7 +45,8 @@ def main():
             worst = min(s.values(), key=lambda r: int(r["total"]))
             dead.append(card + f"- **Died at:** scoring, {low}/12. {worst['reason_for_cause']}.\n")
         elif fails:
-            dead.append(card + f"- **Died at:** {fails[0]['stage']} ({fails[0]['utc_time'][:10]})\n- **Evidence:** {fails[0]['detail']}\n")
+            dead.append(card + f"- **Died at:** {fails[0]['stage']} ({fails[0]['utc_time'][:10]})\n" +
+                        "".join(f"- **{t['stage']} {t['result']}:** {t['detail']}\n" for t in trials[sid]))
         else:
             alive.append(card + "".join(f"- **{t['stage']}:** {t['detail']}\n" for t in trials.get(sid, [])))
     halal = "".join(f"- **{c['id']}** ({text}): {'; '.join(check_idea(c))}\n" for c, text in ALREADY_REFUSED)

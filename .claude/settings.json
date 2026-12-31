@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./halal-trading-bot/.env)",
+      "Edit(./halal-trading-bot/risk/**)",
+      "Edit(./halal-trading-bot/halal/rules.json)",
+      "Edit(./halal-trading-bot/halal/halal_gate.py)",
+      "Edit(./halal-trading-bot/hooks/**)",
+      "Edit(./halal-trading-bot/STOP.flag)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "Edit|Write|NotebookEdit|Bash",
+        "hooks": [{ "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/halal-trading-bot/hooks/guard.py\"" }] }
+    ],
+    "PostToolUse": [
+      { "matcher": "Bash",
+        "hooks": [{ "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/halal-trading-bot/hooks/log_runs.py\"" }] }
+    ]
+  }
+}

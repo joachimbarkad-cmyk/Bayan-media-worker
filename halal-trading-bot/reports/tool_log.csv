@@ -1,0 +1,1 @@
+2026-12-31T15:18:38Z,"cat > engine/nightly.py <<'E' """"""Night shift: bring the paper account up to date and write reports/brief.md. Run: python -m engine.nightly"""""" import pandas as pd import strategies from data import market from engine import paper_engine as pe from halal.halal_gate import COINS from ideas import publi"

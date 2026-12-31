@@ -78,7 +78,19 @@ def research(sid):
     return not fails, detail, fails, whole
 
 
+def buried(sid):
+    """First failure on record, if any. A failed idea never reaches the hidden data."""
+    f = ROOT / "reports/trials.csv"
+    past = [r for r in csv.DictReader(f.open()) if r["idea"] == sid] if f.exists() else []
+    failed = [r["stage"] for r in past if r["result"] == "FAIL"]
+    missing = [x for x in ("napkin", "twins") if not any(r["stage"] == x for r in past)]
+    return f"failed {failed[0]}" if failed else f"has not taken: {missing}" if missing else ""
+
+
 def final(sid):
+    why = buried(sid)
+    if why:
+        raise SystemExit(f"{sid} {why}. The hidden data stays closed.")
     ok, _, fails, whole = research(sid)
     if not ok:
         raise SystemExit(f"{sid} has not passed research: {fails}. The hidden data stays closed.")

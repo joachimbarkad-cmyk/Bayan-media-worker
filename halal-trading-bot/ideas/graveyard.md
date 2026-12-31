@@ -47,6 +47,19 @@ A dead idea never comes back under a new name or with new settings.
 - **Score:** lead 8/12, redteam 8/12 -> 8
 - **Died at:** scoring, 8/12. folklore.
 
+## flush_rebound
+- **Behaviour:** A sudden drop on very heavy volume bounces over the next day.
+- **Why it repeats:** Leveraged traders are sold out by force, at any price. When the forced selling ends, patient cash buyers are paid for having waited.
+- **Trigger:** One hour falls more than 4x its normal hourly move AND trades over 3x the 7-day average volume.
+- **Holds for:** 24 hours
+- **Proved wrong if:** The day after such drops is no better than an ordinary day at the same hour.
+- **Source:** Mean reversion in Bitstamp minute data (Ledger, Pitt). Against: K33 finds weak 30-day returns after liquidation spikes.
+- **Score:** lead 11/12, redteam 10/12 -> 10
+- **Died at:** napkin (2026-12-31)
+- **napkin FAIL:** 6/20 moved up; median after costs -1.77% vs ordinary +0.26%; 2024-04-30 to 2024-08-24
+- **twins FAIL:** 1731 trades in 471 separate periods; average -0.597% after costs (t=-1.6); late twin +0.017%, ordinary moments -0.228%, Bitcoin same window -0.659%; average result after costs is not positive; does not beat late twin (+0.017%); does not beat ordinary moments (-0.228%)
+- **research_backtest FAIL:** 755 trades, -17.70% of account, profit factor 0.63, worst fall 18.3%; periods -5.36% (205) / -2.35% (251) / -9.99% (299); the 5% STOP would have fired on 2019-07-14; fewer than 2 of 3 periods positive; overall result not positive; profit factor 0.63 is under 1.2; worst fall 18.3% is over 8%
+
 ## funding_reset_spot
 - **Behaviour:** Spot Bitcoin recovers in the hour or two after each funding time.
 - **Why it repeats:** Traders who close positions to dodge the payment have finished by then.
@@ -67,6 +80,33 @@ A dead idea never comes back under a new name or with new settings.
 - **Score:** lead 8/12, redteam 8/12 -> 8
 - **Died at:** scoring, 8/12. seen in stocks only.
 
+## round_reclaim
+- **Behaviour:** Price dips under a big round number, triggers the stops there, and recovers.
+- **Why it repeats:** People place stop orders just under round prices. Once those are used up, the extra sellers are gone.
+- **Trigger:** Price was above a round level for the previous 24 hours, dips below it, and closes back above within the same hour.
+- **Holds for:** 24 hours
+- **Proved wrong if:** Reclaims of round levels do no better than ordinary hours.
+- **Source:** Round-number clustering is well known in currencies; no crypto study confirmed in tonight's search.
+- **Score:** lead 10/12, redteam 9/12 -> 9
+- **Died at:** napkin (2026-12-31)
+- **napkin FAIL:** 8/20 moved up; median after costs -1.11% vs ordinary -1.41%; 2024-06-20 to 2024-08-15
+- **twins PASS:** 1790 trades in 927 separate periods; average +0.038% after costs (t=2.1); late twin -0.246%, ordinary moments -0.110%, Bitcoin same window -0.098%
+- **research_backtest FAIL:** 1285 trades, -15.13% of account, profit factor 0.76, worst fall 16.4%; periods -4.30% (292) / -3.50% (506) / -7.34% (487); the 5% STOP would have fired on 2019-09-24; fewer than 2 of 3 periods positive; overall result not positive; profit factor 0.76 is under 1.2; worst fall 16.4% is over 8%
+
+## slow_trend
+- **Behaviour:** A coin that closes at a new 50-day high keeps rising for weeks.
+- **Why it repeats:** News spreads slowly and people wait for proof before buying, so buyers arrive over weeks, not at once.
+- **Trigger:** Daily close is the highest close of the last 50 days.
+- **Holds for:** 480 hours
+- **Proved wrong if:** The 20 days after a new high are no better than ordinary 20-day periods in the same season.
+- **Source:** Donchian trend paper on a survivorship-free crypto dataset (Swiss Finance Institute rp2580); Han, Kang & Ryu find time-series momentum strong but concentrated in rising markets.
+- **Score:** lead 11/12, redteam 11/12 -> 11
+- **Died at:** napkin (2026-12-31)
+- **napkin FAIL:** 9/20 moved up; median after costs -2.53% vs ordinary -4.58%; 2022-11-02 to 2024-07-15
+- **twins PASS:** 374 trades in 84 separate periods; average +8.294% after costs (t=2.0); late twin -10.089%, ordinary moments -2.933%, Bitcoin same window +2.270%
+- **research_backtest PASS:** 127 trades, +12.05% of account, profit factor 2.23, worst fall 2.2%; periods +3.08% (30) / +7.61% (51) / +1.36% (46)
+- **faded_coin_audit PASS:** allowed: 374 trades, average +8.29%, median +0.45%, winners 51%, average without the best 5% of trades +2.70%, t=2.0 over 84 periods | faded: 657 trades, average +8.25%, median +1.18%, winners 52%, average without the best 5% of trades +2.76%, t=1.0 over 85 periods
+
 ## us_open_push
 - **Behaviour:** When the first US hour is strongly up, the rest of the US day follows.
 - **Why it repeats:** Large US orders are split into pieces and worked through the day.
@@ -76,3 +116,16 @@ A dead idea never comes back under a new name or with new settings.
 - **Source:** Idea from the blueprint; intraday momentum is documented in US stocks, not confirmed for crypto tonight.
 - **Score:** lead 8/12, redteam 8/12 -> 8
 - **Died at:** scoring, 8/12. seen in US stocks only.
+
+## weekend_dip
+- **Behaviour:** A sharp weekend fall is partly undone on Monday.
+- **Why it repeats:** Banks and funds are away at weekends, so a small seller moves price too far. Normal depth returns on Monday.
+- **Trigger:** Price at Sunday 23:00-24:00 UTC closes at least 4% below Friday's 24:00 UTC close.
+- **Holds for:** 24 hours
+- **Proved wrong if:** Mondays after a weekend fall do no better than other Mondays.
+- **Source:** Quantpedia reports weekend returns behave differently from weekdays; no independent replication found.
+- **Score:** lead 10/12, redteam 10/12 -> 10
+- **Died at:** napkin (2026-12-31)
+- **napkin FAIL:** 9/20 moved up; median after costs -1.09% vs ordinary -1.05%; 2023-06-11 to 2024-08-11
+- **twins FAIL:** 560 trades in 147 separate periods; average -0.256% after costs (t=-1.3); late twin -0.419%, ordinary moments -0.430%, Bitcoin same window +0.134%; average result after costs is not positive; does not beat buying Bitcoin at the same time (-0.243% vs +0.134%)
+- **research_backtest FAIL:** 249 trades, -2.45% of account, profit factor 0.83, worst fall 3.6%; periods -1.30% (70) / +0.48% (109) / -1.63% (70); fewer than 2 of 3 periods positive; overall result not positive; profit factor 0.83 is under 1.2
