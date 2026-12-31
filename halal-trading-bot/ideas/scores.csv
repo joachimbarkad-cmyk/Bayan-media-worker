@@ -1,0 +1,21 @@
+idea,scorer,cause,timing,history,room,total,reason_for_cause
+flush_rebound,lead,3,3,3,2,11,forced sellers do not choose their price; intraday reversal published for Bitcoin
+weekend_dip,lead,2,3,2,3,10,thin weekend books are real; reversal evidence is thin
+evening_drift,lead,3,3,3,0,9,published for Bitcoin but in-sample
+round_reclaim,lead,2,3,3,2,10,stop clustering is a clear reason; crypto evidence not found
+slow_trend,lead,3,3,2,3,11,slow buyers; published on a survivorship-free crypto dataset
+us_open_push,lead,1,3,3,1,8,seen in US stocks only
+month_turn,lead,1,3,1,3,8,seen in stocks only
+btc_leads,lead,2,3,2,1,8,clear reason; evidence not found
+expiry_relief,lead,1,3,1,3,8,folklore
+funding_reset_spot,lead,1,3,3,0,7,no evidence found; two-hour moves barely cover costs
+btc_leads,redteam,1,3,2,1,7,lead-lag idea but its own source says unconfirmed
+evening_drift,redteam,2,3,3,0,8,published but in-sample only and a thin reason
+expiry_relief,redteam,1,3,1,3,8,the card itself calls it folklore
+flush_rebound,redteam,2,3,3,2,10,clear forced-seller reason; evidence mixed (K33 against)
+funding_reset_spot,redteam,1,3,3,0,7,only source is the blueprint
+month_turn,redteam,1,3,1,3,8,documented in stocks only
+round_reclaim,redteam,1,3,3,2,9,documented in currencies only
+slow_trend,redteam,3,3,2,3,11,clear reason plus published survivorship-free crypto evidence
+us_open_push,redteam,1,3,3,1,8,documented in US stocks only
+weekend_dip,redteam,2,3,2,3,10,clear reason; cited evidence is not about dips specifically

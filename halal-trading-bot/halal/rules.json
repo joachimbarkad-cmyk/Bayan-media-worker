@@ -1,0 +1,21 @@
+{
+  "note": "Hard rules. Claude may not edit this folder (see .claude/settings.json). Only you change it, ideally with a scholar you trust.",
+  "coin_list_source": "Securities Commission Malaysia, Shariah Advisory Council, digital assets page (https://www.sc.com.my/digital-assets), read through search extracts on 2026-12-31. Re-check the page itself.",
+  "allowed_coins": {
+    "BTC": "SAC meeting 234 (2020-07-20)", "ETH": "SAC meeting 234 (2020-07-20)",
+    "XRP": "SAC meeting 234 (2020-07-20)", "LTC": "SAC meeting 234 (2020-07-20)",
+    "BCH": "SAC meeting 247 (2021-08-23)", "SOL": "SAC meeting 264 (2023-01-12)",
+    "ADA": "SAC meeting 264 (2023-01-12)", "LINK": "SAC meeting 265 (2023-02-09)",
+    "POL": "SAC meeting 271 (2023-08-10), formerly MATIC", "AVAX": "SAC meeting 271 (2023-08-10)",
+    "DOT": "SAC meeting 279 (2024-05-16)", "ATOM": "SAC meeting 279 (2024-05-16)",
+    "XLM": "SAC meeting 286 (2024-12-10)"
+  },
+  "on_the_list_but_held_back": {
+    "SNX": "its protocol runs perpetual futures, which this bot refuses to touch",
+    "UNI": "governance token of an exchange protocol; ask your scholar first",
+    "WLD": "ask your scholar first"
+  },
+  "allowed_instruments": ["spot"],
+  "allowed_sides": ["buy"],
+  "forbidden_features": ["leverage", "margin", "borrowing", "short", "futures", "perpetual", "options", "funding_income", "lending", "staking_yield", "stablecoin_yield", "leveraged_token"]
+}

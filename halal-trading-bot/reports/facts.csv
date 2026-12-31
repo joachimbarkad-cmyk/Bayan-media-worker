@@ -1,0 +1,11 @@
+idea,events,separate_days,typical_move,round_trip_cost
+btc_leads,1252,299,1.77%,0.66%
+evening_drift,2550,2550,0.38%,0.38%
+expiry_relief,166,83,2.75%,0.38%
+flush_rebound,1732,472,2.89%,0.63%
+funding_reset_spot,7641,2551,0.40%,0.38%
+month_turn,859,83,4.73%,0.63%
+round_reclaim,1792,928,3.05%,0.63%
+slow_trend,375,279,16.20%,0.63%
+us_open_push,1075,430,1.40%,0.63%
+weekend_dip,560,147,4.14%,0.63%

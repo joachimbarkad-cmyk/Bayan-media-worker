@@ -1,0 +1,6 @@
+{
+ "hidden_from": "2024-08-27T00:00:00+00:00",
+ "history_from": "2017-08-17",
+ "history_to": "2026-12-30",
+ "rule": "latest 25% of history is hidden"
+}

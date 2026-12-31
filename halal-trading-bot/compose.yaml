@@ -1,0 +1,7 @@
+# Always-on paper engine:  docker compose up -d --build
+# Reports, ideas and STOP.flag live in this folder, so they survive restarts.
+services:
+  halal-paper-bot:
+    build: .
+    restart: unless-stopped
+    volumes: ["./:/bot"]

@@ -1,0 +1,8 @@
+{
+  "exchange_prices": "Binance spot, public data",
+  "start_balance": 10000,
+  "risk_per_trade": 0.0025,
+  "fee": 0.001,
+  "normal_slippage": {"BTC": 0.0003, "ETH": 0.0003, "default": 0.0008},
+  "test_slippage_multiplier": 3
+}
