@@ -1,6 +1,6 @@
 # Halal paper-trading bot: rules for Claude
 
-The owner does not code. Use everyday words. Paper money only: never add code that can place a real order or ask for an exchange key.
+The owner does not code. Write to them in French, in everyday words. Paper money only: never add code that can place a real order or ask for an exchange key.
 
 ## Answers saved (defaults chosen by Claude; the owner may change them)
 - Prices: Binance spot, public data. Coins: the 13 in `halal/rules.json`. Pretend balance: $10,000. Clock: UTC.
