@@ -10,6 +10,7 @@ import os
 import statistics
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -157,8 +158,8 @@ def advance(st, candles, until, extra=lambda s: ""):
 
 def catchup():
     st = load_state()
-    for c in COINS:
-        market.update(c)
+    with ThreadPoolExecutor(4) as ex:                    # one file per coin, so these cannot clash
+        list(ex.map(market.update, COINS))
     candles = {c: market.load(c, "paper") for c in COINS}
     until = min(d.index[-1] for d in candles.values()) + HOUR
     before = st["next_close"]

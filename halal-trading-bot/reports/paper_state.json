@@ -2,8 +2,8 @@
  "cash": 10000,
  "equity": 10000,
  "peak": 10000,
- "day": null,
- "week": null,
+ "day": "2026-12-31",
+ "week": "2026-W53",
  "day_start": 10000,
  "week_start": 10000,
  "day_low": 10000,
@@ -19,8 +19,9 @@
  "seen": {},
  "would_stop": null,
  "started": "2026-12-31 00:00:00+00:00",
- "next_open": "2026-12-31 00:00:00+00:00",
- "next_close": "2026-12-31 00:00:00+00:00",
+ "next_open": "2027-01-01 00:00:00+00:00",
+ "next_close": "2027-01-01 00:00:00+00:00",
  "paused": {},
- "spreads": {}
+ "spreads": {},
+ "last_signal": {}
 }
